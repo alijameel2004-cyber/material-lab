@@ -161,7 +161,7 @@ function renderFinal(n) {
   $('#chk').onclick = () => {
     let ok = 0; MATS.forEach((m, i) => EXPS.forEach((x, e) => { if (!!sel[i + '-' + e] === !!m[2 + e]) ok++; }));
     const pct = Math.round(ok / 36 * 100);
-    $('#cres').innerHTML = `صنّفت ${AR(ok)} من ٣٦ تصنيفًا صحيحًا (${AR(pct)}٪). ${pct >= 80 ? '🏆 ممتاز! حقّقت الهدف. انتقل الآن إلى التقييم في الكتاب.' : '🔁 راجع دفتر الاكتشاف وأعد المحاولة.'}`;
+    $('#cres').innerHTML = `صنّفت ${AR(ok)} من ٣٦ تصنيفًا صحيحًا (${AR(pct)}٪). ${pct >= 80 ? '🏆 ممتاز! حقّقت الهدف. <a href="eval.html" style="color:inherit">انتقل الآن إلى التقييم ⬅️</a>' : '🔁 راجع دفتر الاكتشاف وأعد المحاولة.'}`;
     $('#cres').style.color = pct >= 80 ? '#2e9d4f' : '#d33';
   };
 }
