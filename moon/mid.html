@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="assets/style.css"><script src="assets/data.js"></script><script src="assets/app.js"></script>
+<title>المسار المتوسط – محطة الفضاء الافتراضية</title>
+<script src="lib/aframe.min.js"></script>
+<style>#vr{height:62vh;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.4)} a-scene{height:100%;width:100%}
+#ov{position:fixed;inset:0;background:#0b1035ee;overflow:auto;z-index:50;padding:14px}#ov .wrap{padding-top:0}</style></head><body><div class="wrap">
+<div class="top"><img src="img/raed.svg" alt="رائد"><h1>محطة الفضاء الافتراضية 🛰️<small>المسار المتوسط (25–75) – نشاط غامر بالواقع الافتراضي VR</small></h1></div>
+<div class="card"><button class="speak" onclick="play('audio/intro_mid.mp3')">🔊</button><div class="bubble">أنت الآن داخل <b>محطة الفضاء</b>! اسحب الشاشة لتدور حولك 360°، أو البس نظارة الواقع الافتراضي 🥽. اضغط على <b>البوابات المضيئة</b> لتكمل تجهيزاتك. تحتاج <b>80٪</b> لتنطلق.</div>
+<div class="prog" style="background:#eee"><div id="bar"></div></div><div id="stat" class="small"></div></div>
+<div id="vr"><a-scene embedded renderer="colorManagement:true" vr-mode-ui="enabled:true">
+<a-assets><img id="rk" src="img/rocket.svg" crossorigin="anonymous"></a-assets>
+<a-sky color="#0b1035"></a-sky><a-entity id="stars"></a-entity>
+<a-circle rotation="-90 0 0" radius="9" color="#2a2f55" position="0 0 0"></a-circle>
+<a-ring rotation="-90 0 0" radius-inner="8.6" radius-outer="9" color="#3fa9f5" position="0 0.02 0"></a-ring>
+<a-sphere position="0 7 -14" radius="2.2" color="#fff3c4" material="emissive:#fff3c4;emissiveIntensity:.6"></a-sphere>
+<a-sphere position="-12 5 6" radius="1.6" color="#3fa9f5"></a-sphere>
+<a-entity id="portals"></a-entity>
+<a-entity camera look-controls="reverseMouseDrag:false" position="0 1.6 0"><a-entity cursor="fuse:true;fuseTimeout:1800" raycaster="objects:.clickable" position="0 0 -1" geometry="primitive:ring;radiusInner:0.012;radiusOuter:0.02" material="color:#ffd166;shader:flat"></a-entity></a-entity>
+<a-entity cursor="rayOrigin:mouse" raycaster="objects:.clickable"></a-entity>
+</a-scene></div>
+<div id="end" class="card center hidden"></div>
+<details class="card"><summary><b>لمعلّمي: دور المعلم والتلميذ</b></summary><table class="t"><tr><th>دور المعلم</th><th>دور التلميذ</th></tr>
+<tr><td>يهيّئ الجهاز أو النظارة، ويذكّر بقانون «نجلس أثناء استخدام النظارة».</td><td>يدور في المحطة ويستكشف البوابات المضيئة.</td></tr>
+<tr><td>يتابع التلميذ ويطرح أسئلة موجّهة: «ماذا لاحظت؟ لماذا اخترت هذا؟».</td><td>يدخل البوابة، يتعلّم ثم يلعب ثم يجيب عن سؤال التحقق.</td></tr>
+<tr><td>يراجع النتيجة ويوجّهه لإعادة البوابات غير الناجحة.</td><td>يصل إلى 80٪ ثم ينتقل إلى واجهة الهدف.</td></tr></table></details>
+<div id="nav"></div></div>
+<div id="ov" class="hidden"><div class="wrap"><button class="btn ghost" onclick="closeOv()">✖ العودة إلى المحطة</button><div id="st"></div></div></div>
+<script>
+const miss=(getParam('m')||((store('diag')||{}).miss||[]).join(',')||D.SKILLS.map(s=>s.id).join(',')).split(',').filter(Boolean);
+const res=store('mid')||{};
+function label(id){const s=D.SKILLS.find(x=>x.id===id),c=document.createElement('canvas');c.width=512;c.height=512;const g=c.getContext('2d');
+ const on=miss.includes(id),st=res[id];g.fillStyle=st===true?'#1f8f55':st===false?'#b8324f':on?'#ff8a3d':'#555a7a';g.beginPath();g.arc(256,256,250,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(256,256,215,0,7);g.fill();
+ g.textAlign='center';g.font='150px serif';g.fillText(ICON[id],256,220);g.fillStyle='#1d1b3a';g.font='bold 44px Tahoma';g.direction='rtl';
+ const words=s.st.split(' ');g.fillText(words.slice(0,2).join(' '),256,320);g.fillText(words.slice(2).join(' '),256,375);
+ g.font='bold 36px Tahoma';g.fillStyle='#555';g.fillText(st===true?'⭐ نجحت':st===false?'↻ أعد':on?'ادخل':'مراجعة',256,440);return c.toDataURL();}
+function build(){const P=document.querySelector('#portals');P.innerHTML='';D.SKILLS.forEach((s,i)=>{const a=i/10*Math.PI*2,x=Math.sin(a)*5,z=-Math.cos(a)*5;
+ const e=document.createElement('a-entity');e.setAttribute('position',`${x} 1.7 ${z}`);
+ const p=document.createElement('a-circle');p.setAttribute('radius','0.95');p.setAttribute('material',`src:${label(s.id)};transparent:true;shader:flat`);p.classList.add('clickable');
+ p.setAttribute('rotation',`0 ${-a*180/Math.PI} 0`);p.addEventListener('click',()=>openSt(s.id));
+ if(miss.includes(s.id)&&res[s.id]!==true)p.setAttribute('animation','property:scale;to:1.08 1.08 1;dir:alternate;loop:true;dur:900');
+ e.append(p);const r=document.createElement('a-torus');r.setAttribute('radius','1.0');r.setAttribute('radius-tubular','0.04');r.setAttribute('color',miss.includes(s.id)?'#ffd166':'#777');r.setAttribute('rotation',`0 ${-a*180/Math.PI} 0`);e.append(r);P.append(e);});
+ const ok=miss.filter(id=>res[id]===true).length,pct=miss.length?Math.round(ok/miss.length*100):100,tried=miss.filter(id=>res[id]!==undefined).length;
+ $('#bar').style.width=pct+'%';$('#stat').textContent=`البوابات الناجحة: ${ok} من ${miss.length} (${pct}٪)`;
+ const e=$('#end');if(tried===miss.length){e.classList.remove('hidden');e.innerHTML=pct>=80?`<h2>اكتملت تجهيزاتك! 🚀 ${pct}٪</h2><a class="btn green" href="goal.html">انطلق إلى واجهة الهدف 🚀</a>`:`<h2>نتيجتك ${pct}٪</h2><p>أعد البوابات الحمراء ↻ لتصل إلى 80٪.</p>`;if(pct>=80)confetti();}}
+function stars(){const S=document.querySelector('#stars');for(let i=0;i<220;i++){const s=document.createElement('a-sphere');const t=Math.random()*6.28,p=Math.random()*1.4,r=40;s.setAttribute('radius',.08+Math.random()*.12);s.setAttribute('color','#fff');s.setAttribute('material','shader:flat');s.setAttribute('position',`${r*Math.cos(t)*Math.cos(p)} ${r*Math.sin(p)} ${r*Math.sin(t)*Math.cos(p)}`);S.append(s);}}
+function openSt(id){$('#ov').classList.remove('hidden');runStation($('#st'),id,D.MIDQ,ok=>{res[id]=ok;store('mid',res);closeOv();});}
+function closeOv(){$('#ov').classList.add('hidden');build();}
+document.querySelector('a-scene').addEventListener('loaded',()=>{stars();build();});
+$('#nav').append(pathNav('mid.html'));
+</script></body></html>
