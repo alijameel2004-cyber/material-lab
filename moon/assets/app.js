@@ -59,7 +59,7 @@ function pathNav(cur){const L=[['low.html','🛠️ ورشة الصاروخ'],['
  const d=H('div',{class:'card center small'},H('b',{},'🧭 خريطة الرحلة: '));L.forEach(([u,t])=>{const a=H('a',{class:'btn ghost',href:u},t);if(u===cur)a.setAttribute('style','outline:3px solid #ff8a3d');d.append(a);});return d;}
 
 /* trip log: results sent to the expert's Google Sheet */
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbyNAbCf3i2d2OIT1XMXVhISqwZRvIhr_NJsl7mewj2FIOaQ_lNQXuRKjfpEHjcvc3nuNg/exec';
 function send(stage,data){const d=Object.assign({stage,name:(store('diag')||{}).name||'',time:new Date().toISOString()},data);
  const log=store('log')||[];log.push(d);store('log',log);
  if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});}catch(e){}}
