@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقييم الهدف التعليمي • مختبر الملعب</title>
+<link rel="stylesheet" href="../f.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Naskh Arabic',Tahoma,sans-serif;color:#1d2a3a;background:linear-gradient(160deg,#e3f2ff,#fff4e3);min-height:100vh}
+header{background:linear-gradient(120deg,#1f4e79,#6f5cff);color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:25px}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:24px;box-shadow:0 10px 30px #1f4e7922;padding:18px;margin-bottom:14px}
+.btn{font:inherit;font-size:20px;font-weight:700;border:none;border-radius:16px;padding:10px 22px;cursor:pointer;background:#1f4e79;color:#fff;box-shadow:0 4px 0 #0f2f4f;margin:3px}
+.btn.ok{background:#2e9d4f;box-shadow:0 4px 0 #1b6b33}
+.item{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:2px dashed #e1ebf5;padding:12px 0}
+.item .e{font-size:48px}
+.item .n{font-size:21px;font-weight:700;min-width:150px}
+.q{display:flex;gap:8px;flex-wrap:wrap}
+.q div{background:#f7fbff;border:2px solid #cfe0f1;border-radius:14px;padding:4px 10px;font-size:16px}
+.q button{font:inherit;font-size:15px;border:2px solid #cfe0f1;background:#fff;border-radius:10px;padding:2px 10px;cursor:pointer;margin:2px}
+.q button.on{background:#6f5cff;color:#fff;border-color:#6f5cff}
+.fbk{width:100%;font-size:17px;font-weight:700}
+input{font:inherit;font-size:20px;padding:8px 12px;border:3px solid #bcd3ea;border-radius:14px;width:100%;text-align:center}
+
+body{background:repeating-linear-gradient(90deg,#2f9e44 0 70px,#38b14d 70px 140px)!important}
+header{background:#0d2a17!important;border-bottom:5px solid #f7d046}
+header h1{color:#f7d046}
+.card{border-top:8px solid #f7d046}
+h2{color:#0d5b25!important}
+.btn{background:#0d5b25;box-shadow:0 4px 0 #063816}
+.btn.alt{background:#f0b400;color:#13261a;box-shadow:0 4px 0 #a77d00}
+.exp.sel{border-color:#f0b400!important;background:#fff6d6!important}
+.mat.sel{border-color:#f0b400!important;background:#fff6d6!important}
+.stage{background:linear-gradient(#bfe7ff 0 55%,#37a34b 55%)!important;border-color:#fff!important}
+.table{background:repeating-linear-gradient(90deg,#2b8a3e 0 30px,#37a34b 30px 60px)!important;border-top:4px solid #fff}
+.q button.on{background:#0d5b25!important;border-color:#0d5b25!important}
+</style>
+</head>
+<body>
+<header><h1>🎯 ركلة الهدف: صنّف أغراضًا جديدة من النادي</h1></header>
+<div class="wrap">
+<div class="card" style="font-size:19px;line-height:1.8">هذه مواد <b>لم تجرّبها</b> في المختبر. استعن بما اكتشفته، وحدّد لكلّ مادة: هل يجذبها المغناطيس؟ هل تطفو أم تغوص؟ هل توصل الحرارة؟ ثمّ اضغط "تحقّق".<br><input id="nm" placeholder="اكتب اسمك"></div>
+<div class="card" id="list"></div>
+<div class="card" style="text-align:center"><button class="btn ok" id="chk">تحقّق من تصنيفي ✅</button><div id="out" style="font-size:21px;font-weight:700;margin-top:10px"></div></div>
+</div>
+<script>
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+// [رمز، اسم، مغناطيسية، طفو، توصيل، سبب]
+const ITEMS = [
+ ['🔑','مفتاح غرفة الملابس (حديد)',1,0,1,'الحديد فلز يجذبه المغناطيس، ويغوص، ويوصل الحرارة.'],
+ ['🏏','مضرب خشبي من غرفة الأدوات',0,1,0,'الخشب لا يجذبه المغناطيس، ويطفو، ولا يوصل الحرارة جيّدًا.'],
+ ['🍴','شوكة طبّاخ الفريق (فولاذ)',1,0,1,'الفولاذ مصنوع من الحديد، فيجذبه المغناطيس، ويغوص، ويوصل الحرارة.'],
+ ['🟠','ميدالية نحاسية',0,0,1,'النحاس فلز يوصل الحرارة ويغوص، لكنّ المغناطيس لا يجذبه.'],
+ ['✏️','قلم المدرّب الخشبي',0,1,0,'الخشب يطفو، ولا يجذبه المغناطيس، ولا يوصل الحرارة جيّدًا.'],
+ ['🪨','حصاة من أرض الملعب',0,0,0,'الحصاة حجر يغوص، ولا يجذبه المغناطيس، ولا يوصل الحرارة جيّدًا.']
+];
+const Q = [['mag','🧲 المغناطيس',['يجذبها','لا يجذبها']],['flt','🌊 الماء',['تطفو','تغوص']],['heat','🔥 الحرارة',['توصلها','لا توصلها']]];
+const ans = {};
+document.getElementById('list').innerHTML = ITEMS.map((m, i) => `<div class="item"><span class="e">${m[0]}</span><span class="n">${m[1]}</span>
+  <div class="q">${Q.map((q, k) => `<div>${q[1]}: ${q[2].map((o, j) => `<button data-k="${i}-${k}" data-v="${k === 1 ? 1 - j : 1 - j}">${o}</button>`).join('')}</div>`).join('')}</div>
+  <div class="fbk" id="f${i}"></div></div>`).join('');
+document.querySelectorAll('.q button').forEach(b => b.onclick = () => {
+  document.querySelectorAll(`.q button[data-k="${b.dataset.k}"]`).forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); ans[b.dataset.k] = +b.dataset.v;
+});
+document.getElementById('chk').onclick = () => {
+  let ok = 0, total = ITEMS.length * 3, miss = 0;
+  ITEMS.forEach((m, i) => { let all = true;
+    Q.forEach((q, k) => { const a = ans[i + '-' + k]; if (a === undefined) miss++; if (a === m[2 + k]) ok++; else all = false; });
+    const f = document.getElementById('f' + i); f.textContent = (all ? '✅ ' : '❌ ') + m[5]; f.style.color = all ? '#2e9d4f' : '#d33'; });
+  const pct = Math.round(ok / total * 100);
+  document.getElementById('out').innerHTML = (miss ? `⚠️ بقي ${AR(miss)} اختيارًا لم تُجب عنه.<br>` : '') +
+    `صنّفت ${AR(ok)} من ${AR(total)} تصنيفًا صحيحًا (${AR(pct)}٪). ` + (pct >= 80 ? '🏆 هدف! حقّقت الهدف التعليمي.' : '🔁 راجع دفتر ملاحظات الفريق في المختبر، وأعد المحاولة.');
+  document.getElementById('out').style.color = pct >= 80 ? '#2e9d4f' : '#d33';
+};
+</script>
+</body>
+</html>

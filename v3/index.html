@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر الملعب • الواقع المعزّز</title>
+<link rel="stylesheet" href="../f.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Naskh Arabic',Tahoma,sans-serif;color:#1d2a3a;background:linear-gradient(160deg,#e3f2ff,#fff4e3);min-height:100vh}
+header{background:linear-gradient(120deg,#1f4e79,#6f5cff);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header h1{margin:0;font-size:26px}
+.wrap{max-width:1000px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:24px;box-shadow:0 10px 30px #1f4e7922;padding:18px;margin-bottom:14px}
+h2{margin:0 0 10px;color:#1f4e79;font-size:23px}
+.btn{font:inherit;font-size:20px;font-weight:700;border:none;border-radius:16px;padding:10px 20px;cursor:pointer;background:#1f4e79;color:#fff;box-shadow:0 4px 0 #0f2f4f;margin:3px}
+.btn.alt{background:#ff8a3c;box-shadow:0 4px 0 #b9581b}.btn.ok{background:#2e9d4f;box-shadow:0 4px 0 #1b6b33}.btn.ar{background:#d63384;box-shadow:0 4px 0 #8e1f57}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{background:#ffffff22;border-radius:30px;padding:3px 14px 7px;font-size:17px}
+.exps{display:flex;gap:10px;flex-wrap:wrap}
+.exp{flex:1;min-width:150px;font:inherit;font-size:19px;font-weight:700;border:3px solid #cfe0f1;background:#f7fbff;border-radius:18px;padding:10px;cursor:pointer}
+.exp .e{font-size:38px;display:block}
+.exp.sel{border-color:#6f5cff;background:#efeaff}
+.mats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:700px){.mats{grid-template-columns:repeat(3,1fr)}}
+.mat{position:relative;font:inherit;font-size:15px;border:3px solid #e3e9f0;background:#fff;border-radius:16px;padding:6px;cursor:pointer}
+.mat .e{font-size:38px;display:block}
+.mat.sel{border-color:#ff8a3c;background:#fff4ea}
+.mat .dots{position:absolute;top:2px;left:4px;font-size:11px;letter-spacing:-1px}
+.stage{position:relative;height:300px;border-radius:20px;background:linear-gradient(#f3f8ff,#e0ecf8);overflow:hidden;border:3px solid #cfe0f1}
+.table{position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(#d9a066,#b07a45)}
+.obj{position:absolute;font-size:56px;transition:all 1.2s cubic-bezier(.5,0,.3,1);z-index:3}
+.magnet{position:absolute;font-size:80px;top:40px;right:-120px;transition:right 1s;z-index:4}
+.tankb{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);width:260px;height:190px;border:5px solid #5b7a99;border-top:none;border-radius:0 0 22px 22px;background:#ffffff55}
+.water{position:absolute;bottom:0;left:0;right:0;height:75%;background:linear-gradient(#8fd0ff,#2f8ee0);border-radius:0 0 16px 16px;opacity:.85}
+.heater{position:absolute;bottom:60px;right:12%;font-size:64px}
+.rod{position:absolute;bottom:105px;right:14%;width:58%;height:26px;border-radius:13px;background:linear-gradient(90deg,#999,#999);transition:background 2.5s;display:flex;align-items:center;justify-content:center;font-size:34px}
+.thermo{position:absolute;bottom:70px;left:8%;width:26px;height:150px;border-radius:13px;background:#fff;border:3px solid #888;overflow:hidden}
+.thermo i{position:absolute;bottom:0;left:0;right:0;height:12%;background:#e53935;transition:height 2.5s}
+.hint{position:absolute;top:10px;right:0;left:0;text-align:center;font-size:20px;font-weight:700;color:#1f4e79;z-index:5}
+.predict{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.res{font-size:21px;font-weight:700;text-align:center;min-height:36px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{border:2px solid #cfe0f1;padding:6px;text-align:center}
+th{background:#1f4e79;color:#fff}
+td.y{background:#e6f7ea}td.n{background:#fdecec}
+.bar{height:14px;background:#e1ebf5;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#4aa3ff,#6f5cff);transition:width .4s}
+#arv{position:fixed;inset:0;z-index:50;background:#000;display:none}
+#arv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#arv .stage{position:absolute;width:340px;height:300px;background:transparent;border:none;transform:translate(-50%,-90%);display:none}
+#arv .stage .table{display:none}
+#arv .top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;z-index:5}
+#arv .msg{position:absolute;bottom:20px;left:10px;right:10px;text-align:center;z-index:5}
+#arv .msg span{background:#000a;color:#fff;border-radius:16px;padding:6px 14px 10px;font-size:19px;display:inline-block}
+.sortq{display:grid;grid-template-columns:1fr repeat(3,90px);gap:6px;align-items:center;font-size:18px}
+.sortq .h{font-weight:700;text-align:center;color:#1f4e79}
+.tg{font:inherit;font-size:16px;border:2px solid #cfe0f1;border-radius:12px;background:#f7fbff;cursor:pointer;padding:4px}
+.tg.on{background:#2e9d4f;color:#fff;border-color:#2e9d4f}
+
+body{background:repeating-linear-gradient(90deg,#2f9e44 0 70px,#38b14d 70px 140px)!important}
+header{background:#0d2a17!important;border-bottom:5px solid #f7d046}
+header h1{color:#f7d046}
+.card{border-top:8px solid #f7d046}
+h2{color:#0d5b25!important}
+.btn{background:#0d5b25;box-shadow:0 4px 0 #063816}
+.btn.alt{background:#f0b400;color:#13261a;box-shadow:0 4px 0 #a77d00}
+.exp.sel{border-color:#f0b400!important;background:#fff6d6!important}
+.mat.sel{border-color:#f0b400!important;background:#fff6d6!important}
+.stage{background:linear-gradient(#bfe7ff 0 55%,#37a34b 55%)!important;border-color:#fff!important}
+.table{background:repeating-linear-gradient(90deg,#2b8a3e 0 30px,#37a34b 30px 60px)!important;border-top:4px solid #fff}
+.q button.on{background:#0d5b25!important;border-color:#0d5b25!important}
+</style>
+</head>
+<body>
+<header><h1>🏟️ مختبر الملعب</h1><span class="pill" id="prog">التجارب: ٠ / ٣٦</span></header>
+<div class="wrap">
+  <div class="card"><h2>🎯 مهمّتك</h2>
+    <div style="font-size:19px;line-height:1.8">أنت لاعب العلوم في الفريق! جمعنا أغراضًا من النادي، فجرّب كلّ مادة في التجارب الثلاث: <b>المغناطيسية</b> و<b>الطفو والغوص</b> و<b>توصيل الحرارة</b>. توقّع أوّلًا، ثمّ جرّب، ثمّ سجّل في دفتر الاكتشاف. وبعد ذلك صنّف المواد. يمكنك إجراء التجربة على طاولتك الحقيقية بزرّ <b>الواقع المعزّز</b> 📱.</div></div>
+
+  <div class="card"><h2>١. اختر التجربة</h2><div class="exps" id="exps"></div></div>
+  <div class="card"><h2>٢. اختر المادة</h2><div class="mats" id="mats"></div></div>
+  <div class="card"><h2>٣. توقّع ثمّ جرّب</h2>
+    <div class="stage" id="stage"></div>
+    <div class="prompt" id="q" style="font-size:21px;font-weight:700;text-align:center;margin-top:10px"></div>
+    <div class="predict" id="pred"></div>
+    <div style="text-align:center"><button class="btn alt" id="run" disabled>جرّب الآن ⚽</button><button class="btn ar" id="arbtn">📱 جرّب بالواقع المعزّز</button></div>
+    <div class="res" id="res"></div>
+  </div>
+  <div class="card"><h2>📒 دفتر ملاحظات الفريق</h2><div class="bar"><i id="pb" style="width:0"></i></div><div style="overflow:auto;margin-top:8px"><table id="nb"></table></div></div>
+  <div class="card" id="final"><h2>🏁 الشوط الثاني: صنّف المواد</h2><p style="font-size:19px">بعد أن تجرّب، صنّف المواد في الجداول. تُفتح هذه المرحلة حين تُنهي ٢٤ تجربة على الأقلّ.</p><div id="cls"></div></div>
+</div>
+
+<div id="arv"><video id="cam" playsinline muted autoplay></video>
+  <div class="top"><button class="btn" id="arclose">✖ إغلاق</button><span class="pill" style="background:#000a;color:#fff" id="arinfo"></span></div>
+  <div class="msg"><span id="armsg">👆 المس سطح الطاولة في الصورة لتضع التجربة عليه</span></div>
+</div>
+
+<script>
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const $ = s => document.querySelector(s);
+const EXPS = [
+  { id: 'mag', e: '🧲', t: 'المغناطيسية', q: m => `هل يجذب المغناطيس ${m}؟`, yes: 'يجذبه المغناطيس', no: 'لا يجذبه المغناطيس' },
+  { id: 'flt', e: '🌊', t: 'الطفو والغوص', q: m => `هل ${m} يطفو على الماء؟`, yes: 'يطفو', no: 'يغوص' },
+  { id: 'heat', e: '🔥', t: 'توصيل الحرارة', q: m => `هل ${m} يوصل الحرارة؟`, yes: 'يوصل الحرارة', no: 'لا يوصل الحرارة' }
+];
+// [رمز، اسم، مغناطيسية، طفو، توصيل حرارة]
+const MATS = [
+  ['🔩', 'مسمار المدرّجات', 1, 0, 1], ['📎', 'مشبك أوراق المدرّب', 1, 0, 1], ['🥄', 'ملعقة طبّاخ الفريق (ألومنيوم)', 0, 0, 1], ['〰️', 'سلك لوحة النتائج (نحاس)', 0, 0, 1],
+  ['🚩', 'عصا راية الركنية', 0, 1, 0], ['🍾', 'فلّينة القارورة', 0, 1, 0], ['🍃', 'ورقة شجر من حافّة الملعب', 0, 1, 0], ['🧽', 'إسفنجة غسل الكرات', 0, 1, 0],
+  ['🪨', 'حجر من الموقف', 0, 0, 0], ['🔮', 'كرة زجاجية من مجسّم الكأس', 0, 0, 0], ['🩹', 'ممحاة المدرّب المطاطية', 0, 0, 0], ['⚽', 'كرة القدم', 0, 1, 0]
+];
+let exp = 0, mat = -1, guess = null, busy = false;
+const log = JSON.parse(localStorage.getItem('labLog') || '{}'); // "m-e": {g, r}
+const save = () => localStorage.setItem('labLog', JSON.stringify(log));
+
+function renderExps() {
+  $('#exps').innerHTML = EXPS.map((x, i) => `<button class="exp${i === exp ? ' sel' : ''}" data-i="${i}"><span class="e">${x.e}</span>${x.t}</button>`).join('');
+  document.querySelectorAll('.exp').forEach(b => b.onclick = () => { if (busy) return; exp = +b.dataset.i; guess = null; renderAll(); });
+}
+function renderMats() {
+  $('#mats').innerHTML = MATS.map((m, i) => `<button class="mat${i === mat ? ' sel' : ''}" data-i="${i}"><span class="dots">${EXPS.map((x, e) => log[i + '-' + e] ? x.e : '').join('')}</span><span class="e">${m[0]}</span>${m[1]}</button>`).join('');
+  document.querySelectorAll('.mat').forEach(b => b.onclick = () => { if (busy) return; mat = +b.dataset.i; guess = null; renderAll(); });
+}
+function stageHTML(x, m) {
+  const o = m ? m[0] : '❔';
+  if (x.id === 'mag') return `<div class="table"></div><div class="hint">🧲 تجربة المغناطيس</div><div class="obj" id="o" style="bottom:62px;left:30%">${o}</div><div class="magnet" id="mg">🧲</div>`;
+  if (x.id === 'flt') return `<div class="table"></div><div class="hint">🌊 حوض الماء</div><div class="tankb"><div class="water"></div></div><div class="obj" id="o" style="top:30px;left:calc(50% - 28px)">${o}</div>`;
+  return `<div class="table"></div><div class="hint">🔥 تجربة توصيل الحرارة</div><div class="heater">🕯️</div><div class="rod" id="rod">${o}</div><div class="thermo"><i id="th"></i></div>`;
+}
+function renderStage(target) {
+  const x = EXPS[exp], m = MATS[mat];
+  (target || $('#stage')).innerHTML = stageHTML(x, m);
+  if (target) return;
+  $('#res').textContent = '';
+  if (!m) { $('#q').textContent = 'اختر مادة من الصندوق 👆'; $('#pred').innerHTML = ''; $('#run').disabled = true; return; }
+  $('#q').textContent = '🤔 توقّع: ' + x.q(m[1]);
+  $('#pred').innerHTML = `<button class="btn ${guess === 1 ? 'ok' : ''}" data-g="1">نعم، ${x.yes}</button><button class="btn ${guess === 0 ? 'ok' : ''}" data-g="0">لا، ${x.no}</button>`;
+  document.querySelectorAll('#pred .btn').forEach(b => b.onclick = () => { if (busy) return; guess = +b.dataset.g; renderStage(); });
+  $('#run').disabled = guess === null;
+}
+function animate(root, done) {
+  const x = EXPS[exp], m = MATS[mat], r = m[2 + exp], q = s => root.querySelector(s);
+  busy = true;
+  if (x.id === 'mag') { q('#mg').style.right = '18%'; setTimeout(() => { if (r) { q('#o').style.left = 'calc(82% - 150px)'; q('#o').style.bottom = '120px'; } }, 900); }
+  else if (x.id === 'flt') { q('#o').style.top = r ? '62px' : '166px'; }
+  else { setTimeout(() => { q('#rod').style.background = r ? 'linear-gradient(90deg,#e53935,#ff9800 60%,#ff7043)' : 'linear-gradient(90deg,#e53935 0,#ffb199 18%,#999 30%)'; q('#th').style.height = r ? '85%' : '15%'; }, 300); }
+  setTimeout(() => { busy = false; done(r); }, 2600);
+}
+function run(root) {
+  const x = EXPS[exp], m = MATS[mat];
+  animate(root || $('#stage'), r => {
+    log[mat + '-' + exp] = { g: guess, r }; save();
+    const ok = guess === r;
+    const msg = `النتيجة: ${m[1]} ${r ? x.yes : x.no}. ${ok ? '✅ توقّعك صحيح، أحسنت!' : '❌ توقّعك لم يكن صحيحًا، وهكذا يتعلّم الأبطال!'}`;
+    $('#res').innerHTML = msg; $('#res').style.color = ok ? '#2e9d4f' : '#d33';
+    if (root) $('#armsg').textContent = msg;
+    renderMats(); renderNB();
+  });
+}
+function renderNB() {
+  const n = Object.keys(log).length;
+  $('#prog').textContent = 'التجارب: ' + AR(n) + ' / ٣٦'; $('#pb').style.width = (n / 36 * 100) + '%';
+  $('#nb').innerHTML = `<tr><th>المادة</th>${EXPS.map(x => `<th>${x.e} ${x.t}</th>`).join('')}</tr>` + MATS.map((m, i) => `<tr><td>${m[0]} ${m[1]}</td>${EXPS.map((x, e) => { const L = log[i + '-' + e]; return L ? `<td class="${L.r ? 'y' : 'n'}">${L.r ? x.yes : x.no} ${L.g === L.r ? '✅' : '❌'}</td>` : '<td>—</td>'; }).join('')}</tr>`).join('');
+  renderFinal(n);
+}
+function renderFinal(n) {
+  if (n < 24) { $('#cls').innerHTML = `<p style="text-align:center;font-size:19px">🔒 أنجزت ${AR(n)} من ٢٤ تجربة.</p>`; return; }
+  const sel = {};
+  $('#cls').innerHTML = `<p style="font-size:19px">اضغط على الخاصية الّتي تملكها كلّ مادة (يمكنك اختيار أكثر من خاصية، أو تركها فارغة):</p>
+  <div class="sortq"><div></div>${EXPS.map(x => `<div class="h">${x.e}<br>${x.id === 'flt' ? 'تطفو' : x.id === 'mag' ? 'يجذبها المغناطيس' : 'توصل الحرارة'}</div>`).join('')}
+  ${MATS.map((m, i) => `<div>${m[0]} ${m[1]}</div>${EXPS.map((x, e) => `<button class="tg" data-k="${i}-${e}">✔</button>`).join('')}`).join('')}</div>
+  <p style="text-align:center"><button class="btn ok" id="chk">تحقّق من تصنيفي ✅</button></p><div class="res" id="cres"></div>`;
+  document.querySelectorAll('.tg').forEach(b => b.onclick = () => { b.classList.toggle('on'); sel[b.dataset.k] = b.classList.contains('on'); });
+  $('#chk').onclick = () => {
+    let ok = 0; MATS.forEach((m, i) => EXPS.forEach((x, e) => { if (!!sel[i + '-' + e] === !!m[2 + e]) ok++; }));
+    const pct = Math.round(ok / 36 * 100);
+    $('#cres').innerHTML = `صنّفت ${AR(ok)} من ٣٦ تصنيفًا صحيحًا (${AR(pct)}٪). ${pct >= 80 ? '🏆 هدف! حقّقت الهدف. <a href="eval.html" style="color:inherit">انتقل الآن إلى التقييم ⬅️</a>' : '🔁 راجع دفتر الاكتشاف وأعد المحاولة.'}`;
+    $('#cres').style.color = pct >= 80 ? '#2e9d4f' : '#d33';
+  };
+}
+function renderAll() { renderExps(); renderMats(); renderStage(); }
+$('#run').onclick = () => { if (!busy && guess !== null) run(); };
+
+/* ===== الواقع المعزّز: كاميرا + وضع التجربة على الطاولة ===== */
+let stream = null, arStage = null;
+$('#arbtn').onclick = async () => {
+  if (mat < 0 || guess === null) { $('#res').textContent = 'اختر المادة وتوقّع أوّلًا، ثمّ افتح الواقع المعزّز 👆'; $('#res').style.color = '#d33'; return; }
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }); }
+  catch (e) { $('#res').textContent = 'تعذّر فتح الكاميرا. اسمح للمتصفّح باستخدامها، أو جرّب على الهاتف 📱'; $('#res').style.color = '#d33'; return; }
+  $('#cam').srcObject = stream; $('#arv').style.display = 'block';
+  $('#arinfo').textContent = EXPS[exp].e + ' ' + MATS[mat][1];
+  $('#armsg').textContent = '👆 المس سطح الطاولة في الصورة لتضع التجربة عليه';
+  if (!arStage) { arStage = document.createElement('div'); arStage.className = 'stage'; $('#arv').appendChild(arStage); }
+  arStage.style.display = 'none';
+};
+$('#arv').addEventListener('click', e => {
+  if (e.target.closest('.top') || busy) return;
+  renderStage(arStage); arStage.style.left = e.clientX + 'px'; arStage.style.top = e.clientY + 'px'; arStage.style.display = 'block';
+  $('#armsg').textContent = '⏳ تجري التجربة...';
+  setTimeout(() => run(arStage), 400);
+});
+$('#arclose').onclick = () => { if (stream) stream.getTracks().forEach(t => t.stop()); $('#arv').style.display = 'none'; renderStage(); };
+
+renderAll(); renderNB();
+</script>
+</body>
+</html>
