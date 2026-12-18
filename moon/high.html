@@ -1,19 +1,19 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="assets/style.css?v=3"><script src="assets/data.js?v=3"></script><script src="assets/app.js?v=3"></script>
+<link rel="stylesheet" href="assets/style.css?v=4"><script src="assets/data.js?v=4"></script><script src="assets/app.js?v=4"></script>
 <title>المسار المرتفع – قاعدة القمر 360°</title>
 <script src="lib/aframe.min.js"></script>
 <style>#vr{height:64vh;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.4)}a-scene{height:100%;width:100%}
 #ov{position:fixed;inset:0;background:#0b1035ee;overflow:auto;z-index:50;padding:14px}#ov .wrap{padding-top:0}
 #hud{position:absolute;top:8px;right:8px;left:8px;z-index:5;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}#hud span{background:#fffdf8ee;border-radius:999px;padding:4px 12px;font-weight:800}</style></head><body><div class="wrap">
 <div class="top"><img src="img/raed.png" alt="رائد"><h1>قاعدة القمر 🌕<small>المسار المرتفع (أكثر من 75) – محتوى إثرائي بجولة 360°</small></h1></div><img class="scene" src="img/moonbase.jpg" alt="">
-<div class="card"><button class="speak" onclick="play('audio/intro_high.mp3')">🔊</button><div class="bubble">رائع! تجهيزاتك كاملة ووصلت إلى <b>قاعدة القمر</b>. اسحب الشاشة لتدور حولك 360°.<br><b>مهمتك 1:</b> ابحث عن <b>الأسرار الخمسة</b> ⭐ واضغط عليها لتتعلم شيئًا جديدًا.<br><b>مهمتك 2:</b> ابحث عن <b>6 أشياء</b> مخبّأة وصنّفها: أداة طقس أم لا؟</div></div>
+<div class="card"><button class="speak" onclick="play('audio/intro_high.mp3')">🔊</button><div class="bubble">أحسنت! أتقنت معظم مهارات الانطلاق ووصلت إلى <b>قاعدة القمر</b>. اسحب الشاشة لتدور حولك 360°.<br><b>مهمتك 1:</b> ابحث عن <b>الأسرار الخمسة</b> ⭐ واضغط عليها لتتعلم شيئًا جديدًا.<br><b>مهمتك 2:</b> ابحث عن <b>6 أشياء</b> مخبّأة وصنّفها: أداة طقس أم لا؟</div></div>
 <div id="vr"><div id="hud"><span id="h1">⭐ الأسرار: 0/5</span><span id="h2">🔎 الأشياء: 0/6</span></div>
 <a-scene embedded vr-mode-ui="enabled:true"><a-assets><img id="pano" src="img/pano360.jpg" crossorigin="anonymous"></a-assets>
 <a-sky src="#pano" rotation="0 -90 0"></a-sky><a-entity id="spots"></a-entity>
 <a-entity camera look-controls position="0 1.6 0"><a-entity cursor="fuse:true;fuseTimeout:1800" raycaster="objects:.clickable" position="0 0 -1" geometry="primitive:ring;radiusInner:0.012;radiusOuter:0.02" material="color:#ffd166;shader:flat"></a-entity></a-entity>
 <a-entity cursor="rayOrigin:mouse" raycaster="objects:.clickable"></a-entity></a-scene></div>
 <div class="card"><h3>جدول المحتوى الإثرائي (ما ستتعلمه في هذا المسار)</h3><table class="t" id="etab"><tr><th>السرّ</th><th>المعرفة أو المهارة الجديدة</th><th>الحالة</th></tr></table></div>
-<div id="test" class="card hidden"></div>
+<div class="card center"><h3>🔭 تحدّي مختبر القمر (واقع معزّز)</h3><p class="small">تحدٍّ إثرائي اختياري: حلّل قراءتين على سطح القمر بالكاميرا، واستنتج، وبرّر.</p><a class="btn blue" href="high-ar.html">ادخل مختبر القمر 📷</a></div><div id="test" class="card hidden"></div>
 <details class="card exp"><summary><b>🧑‍🚀 لرائد الفضاء الخبير: الأدوار</b></summary><table class="t"><tr><th>دور رائد الفضاء الخبير</th><th>دور رائد الفضاء الصغير</th></tr><tr><td>يقدّم المهمة تحدّيًا: «ابحث واكتشف الأسرار الخمسة».</td><td>يستكشف القاعدة 360° ويبحث عن الأسرار والأشياء المخبّأة.</td></tr><tr><td>يطرح سؤال تفكير مع كل سرّ: «لماذا يبرد القمر ليلًا؟».</td><td>يستمع إلى كل سرّ ويصنّف الأشياء ويفسّر اختياره.</td></tr><tr><td>يعرض نتيجة التقييم الإثرائي ويهنّئ بالإنجاز.</td><td>يجيب عن أسئلة التقييم ثم ينطلق إلى منصة الإطلاق.</td></tr></table></details>
 <div id="nav"></div></div>
 <div id="ov" class="hidden"><div class="wrap"><button class="btn ghost" onclick="closeOv()">✖ العودة إلى القاعدة</button><div id="box"></div></div></div>

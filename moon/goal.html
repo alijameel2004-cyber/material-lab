@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="assets/style.css?v=3"><script src="assets/data.js?v=3"></script><script src="assets/app.js?v=3"></script>
+<link rel="stylesheet" href="assets/style.css?v=4"><script src="assets/data.js?v=4"></script><script src="assets/app.js?v=4"></script>
 <title>واجهة الهدف – منصة الإطلاق (WebAR)</title>
 <script src="lib/aframe.min.js"></script><script src="lib/aframe-ar.js"></script>
 <style>body.ar{background:none;overflow:hidden}body.ar:before{display:none}
@@ -9,7 +9,7 @@
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}</style></head><body>
 <div id="start" class="wrap"><div class="top"><img src="img/raed.png" alt="رائد"><h1>منصة الإطلاق إلى القمر 🚀<small>واجهة الهدف التعليمي – نشاط غامر بالواقع المعزّز WebAR</small></h1></div><img class="scene" src="img/launch.jpg" alt="">
 <div class="card"><button class="speak" onclick="play('audio/intro_goal.mp3')">🔊</button>
-<div class="bubble">حان وقت الإطلاق يا بطل! وجّه كاميرا الجهاز إلى <b>بطاقة الإطلاق</b> (الصورة في الأسفل أو في كتابك)، وسيظهر أمامك <b>مقياسا حرارة متماثلان</b> لموقفين. في كل محاولة: <b>حدّد الموقف الأحرّ</b> ثم <b>اختر دليلك</b>. لديك <b>3 محاولات</b> خلال <b>5 دقائق</b>.</div>
+<div class="bubble">حان وقت الإطلاق يا بطل! وجّه كاميرا الجهاز إلى <b>بطاقة الإطلاق</b> (الصورة في الأسفل أو في كتابك)، وسيظهر أمامك <b>مقياسا حرارة متماثلان</b> لموقفين. في كل محاولة: <b>حلّل المقياسين</b> واستنتج <b>الموقف الأحرّ</b>، ثم <b>برّر اختيارك</b> بالدليل. لديك <b>3 محاولات</b> خلال <b>5 دقائق</b>.</div>
 <div class="center"><img src="img/hiro.png" alt="بطاقة الإطلاق" style="width:150px;border:6px solid #fff;border-radius:10px"><br>
 <button class="btn green" onclick="go(true)">افتح الكاميرا وابدأ 📷</button><button class="btn ghost" onclick="go(false)">ابدأ بدون كاميرا</button></div>
 <details class="teacher"><summary>🧑‍🚀 لرائد الفضاء الخبير</summary><p><b>الهدف:</b> <span id="goaltxt"></span></p><p><b>معيار التحقق:</b> تحديد صحيح مع الدليل في <span id="crit"></span> محاولات خلال 5 دقائق.</p></details></div>
@@ -42,7 +42,7 @@ function showTrial(){const tr=D.GOAL_TRIALS[t];setTrial(tr);$('#at').textContent
 function choose(i,b){pick=i;document.querySelectorAll('#panel .opt').forEach(x=>x.style.borderColor='');b.style.borderColor='#3fa9f5';const tr=D.GOAL_TRIALS[t];
  const ev=shuffle(D.EVID.map((e,k)=>({e,k})));$('#panel').insertAdjacentHTML('beforeend','');let box=$('#evbox');if(!box){box=H('div',{id:'evbox'});$('#panel').append(box);}
  box.innerHTML='<div class="q" style="margin-top:8px">🧠 ما دليلك؟</div>'+ev.map(o=>`<button class="opt" style="display:block;width:100%;margin-top:6px" onclick="evid(${o.k})">${o.e}</button>`).join('');}
-function evid(k){const tr=D.GOAL_TRIALS[t];const ok=pick===tr.a&&k===0;log.push({trial:t+1,choice:pick,evid:k,ok});const fb=$('#fb');
+function evid(k){const tr=D.GOAL_TRIALS[t];const ok=pick===tr.a&&k===0;if(t===2)clearInterval(timer);log.push({trial:t+1,choice:pick,evid:k,ok});const fb=$('#fb');
  document.querySelectorAll('#panel .opt').forEach(x=>x.disabled=true);
  if(ok){score++;SFX.ok();fb.className='fb ok';fb.textContent='إجابة صحيحة! '+tr.n[tr.a]+' أحرّ لأن السائل في مقياسه أعلى 🔥🚀';}
  else{SFX.no();fb.className='fb no';fb.textContent=(pick!==tr.a?'انتبه: ':'اخترت الموقف الصحيح، لكن ')+'الدليل الصحيح هو ارتفاع السائل؛ '+tr.n[tr.a]+' أحرّ لأن السائل في مقياسه أعلى'+(tr.near!==undefined?' (حجم المقياس أو قربه لا يغيّر الحرارة).':'.');}

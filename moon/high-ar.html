@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="assets/style.css?v=4"><script src="assets/data.js?v=4"></script><script src="assets/app.js?v=4"></script>
+<title>مختبر القمر – تحدٍّ إثرائي بالواقع المعزّز</title>
+<script src="lib/aframe.min.js"></script><script src="lib/aframe-ar.js"></script>
+<style>body.ar{background:none;overflow:hidden}body.ar:before{display:none}
+#ui{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px;background:linear-gradient(0deg,#0b1035f0,#0b103599 80%,transparent)}
+#ui .card{margin:6px auto;max-width:760px;padding:12px}#topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;padding:8px 10px;color:#fff;font-weight:800;text-shadow:0 2px 4px #000}
+.pill{background:#0b1035cc;border-radius:999px;padding:4px 12px}#fallback svg{max-width:100%}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}</style></head><body>
+<div id="start" class="wrap"><div class="top"><img src="img/raed.png" alt="رائد"><h1>مختبر القمر 🔭<small>المسار المرتفع – تحدٍّ إثرائي بالواقع المعزّز (WebAR)</small></h1></div><img class="scene" src="img/moonbase.jpg" alt="">
+<div class="card"><div class="bubble">تحدٍّ للعلماء الصغار! وجّه الكاميرا إلى <b>بطاقة الإطلاق</b>، وسيظهر مقياسان على سطح القمر. <b>حلّل</b> القراءتين، و<b>استنتج</b>، ثم <b>برّر</b> اختيارك.</div>
+<div class="center"><img src="img/hiro.png" alt="بطاقة الإطلاق" style="width:130px;border:6px solid #fff;border-radius:10px"><br>
+<button class="btn green" onclick="go(true)">افتح الكاميرا وابدأ 📷</button><button class="btn ghost" onclick="go(false)">ابدأ بدون كاميرا</button></div>
+<details class="card exp"><summary><b>🧑‍🚀 لرائد الفضاء الخبير</b></summary><p>محطة إثرائية اختيارية بالواقع المعزّز في المسار المرتفع: موقفان جديدان عن حرارة القمر (نهاره وليله) وتغيّر الحرارة خلال اليوم، مع معلومة مضلِّلة (مقياس أقرب إلى الكاميرا). المطلوب تحليل القراءتين واستنتاج الإجابة وتبريرها.</p></details></div>
+<div id="navA"></div></div>
+<div id="arwrap" class="hidden"></div>
+<div id="topbar" class="hidden"><span class="pill" id="tt">🔭 مختبر القمر</span><span class="pill" id="at">التحدّي 1 من 2</span></div>
+<div id="ui" class="hidden"><div class="card" id="panel"></div></div>
+<script>
+const TR=[{q:'أيّ المقياسين سُجّل في نهار القمر؟',s:['قراءة (أ)','قراءة (ب)'],n:['المقياس (أ)','المقياس (ب)'],h:[88,12],a:0},{q:'سجّل رائد قراءتين في قاعدة القمر: الصباح والظهيرة. أيّهما قراءة الظهيرة؟',s:['قراءة (أ)','قراءة (ب)'],n:['المقياس (أ)','المقياس (ب)'],h:[45,68],a:1,near:0}];
+let ar=false,t=0,left=300,timer,score=0,stage=0,pick=null,log=[];
+function mkLabel(txt,sub){const c=document.createElement('canvas');c.width=512;c.height=160;const g=c.getContext('2d');g.fillStyle='#fffdf8';g.beginPath();g.roundRect(4,4,504,152,30);g.fill();g.strokeStyle='#ff8a3d';g.lineWidth=8;g.stroke();g.fillStyle='#1d1b3a';g.textAlign='center';g.direction='rtl';g.font='bold 54px Tahoma';g.fillText(txt,256,70);g.font='40px Tahoma';g.fillText(sub,256,130);return c.toDataURL();}
+function thermoEnt(id,x){return `<a-entity id="${id}" position="${x} 0 0">
+<a-cylinder radius="0.12" height="1.6" position="0 0.95 0" color="#ffffff" material="opacity:0.55;transparent:true"></a-cylinder>
+<a-sphere radius="0.2" position="0 0.12 0" color="#e63946"></a-sphere>
+<a-cylinder class="liq" radius="0.07" height="1" position="0 0.6 0" color="#e63946"></a-cylinder>
+${[...Array(9)].map((_,k)=>`<a-box width="0.12" height="0.02" depth="0.02" position="0.17 ${0.3+k*0.165} 0" color="#333"></a-box>`).join('')}
+<a-plane class="lab" width="1.1" height="0.34" position="0 2.05 0" material="transparent:true;shader:flat"></a-plane></a-entity>`;}
+function go(useAR){ar=useAR;$('#start').classList.add('hidden');$('#topbar').classList.remove('hidden');$('#ui').classList.remove('hidden');
+ if(ar){document.body.classList.add('ar');$('#arwrap').classList.remove('hidden');$('#arwrap').innerHTML=`<a-scene embedded vr-mode-ui="enabled:false" renderer="logarithmicDepthBuffer:true;alpha:true" arjs="sourceType:webcam;debugUIEnabled:false;cameraParametersUrl:lib/camera_para.dat;detectionMode:mono">
+ <a-marker type="pattern" url="lib/patt.hiro" smooth="true"><a-entity rotation="-90 0 0" scale="0.55 0.55 0.55" position="0 0 0"><a-entity rotation="90 0 0">${thermoEnt('T0',-0.6)}${thermoEnt('T1',0.6)}</a-entity></a-entity></a-marker>
+ <a-entity camera></a-entity></a-scene>`;}
+ else{$('#arwrap').classList.remove('hidden');$('#arwrap').innerHTML='<div class="wrap" style="padding-bottom:300px"><div class="card center" id="fallback"></div></div>';}
+ timer=setInterval(()=>{left--;if(left<=0){clearInterval(timer);finish();}},1000);
+ setTimeout(showTrial,ar?1200:0);}
+function setTrial(tr){if(ar){[0,1].forEach(i=>{const e=document.getElementById('T'+i);if(!e)return;const h=0.3+1.3*tr.h[i]/100;const l=e.querySelector('.liq');l.setAttribute('height',h);l.setAttribute('position',`0 ${0.12+h/2} 0`);
+  e.querySelector('.lab').setAttribute('material','src',mkLabel(tr.n[i],tr.s[i]));const near=tr.near===i;e.setAttribute('scale',near?'1.35 1.35 1.35':'1 1 1');e.setAttribute('position',`${i?0.6:-0.6} 0 ${near?0.5:0}`);});}
+ else{$('#fallback').innerHTML=`<div style="display:flex;justify-content:center;gap:30px;align-items:flex-end">${[0,1].map(i=>`<div><div class="badge">${tr.n[i]}</div><div>${tr.s[i]}</div><svg viewBox="0 0 120 210" width="${tr.near===i?190:130}">${oneThermo(55,tr.h[i],'')}</svg></div>`).join('')}</div>`;}}
+function showTrial(){const tr=TR[t];setTrial(tr);$('#at').textContent=`التحدّي ${t+1} من 2`;pick=null;
+ const p=$('#panel');p.innerHTML=`<div class="q">🔎 ${tr.q}</div><div class="choice">${tr.n.map((n,i)=>`<button class="opt" onclick="choose(${i},this)">${n}<br><span class="small">${tr.s[i]}</span></button>`).join('')}</div><div class="fb" id="fb"></div>`;}
+function choose(i,b){pick=i;document.querySelectorAll('#panel .opt').forEach(x=>x.style.borderColor='');b.style.borderColor='#3fa9f5';const tr=TR[t];
+ const ev=shuffle(['لأن السائل في مقياسه أعلى بالنسبة إلى التدريج','لأن المقياس يبدو أكبر أو أقرب إليّ','لأن لونه أجمل'].map((e,k)=>({e,k})));$('#panel').insertAdjacentHTML('beforeend','');let box=$('#evbox');if(!box){box=H('div',{id:'evbox'});$('#panel').append(box);}
+ box.innerHTML='<div class="q" style="margin-top:8px">🧠 ما دليلك؟</div>'+ev.map(o=>`<button class="opt" style="display:block;width:100%;margin-top:6px" onclick="evid(${o.k})">${o.e}</button>`).join('');}
+function evid(k){const tr=TR[t];const ok=pick===tr.a&&k===0;log.push({trial:t+1,choice:pick,evid:k,ok});const fb=$('#fb');
+ document.querySelectorAll('#panel .opt').forEach(x=>x.disabled=true);
+ if(ok){score++;SFX.ok();fb.className='fb ok';fb.textContent='تحليل ممتاز! '+tr.n[tr.a]+' هو الإجابة لأن السائل فيه أعلى بالنسبة إلى التدريج 🔥';}
+ else{SFX.no();fb.className='fb no';fb.textContent=(pick!==tr.a?'انتبه: ':'اخترت الموقف الصحيح، لكن ')+'الدليل الصحيح هو ارتفاع السائل؛ '+tr.n[tr.a]+' أحرّ لأن السائل في مقياسه أعلى'+(tr.near!==undefined?' (حجم المقياس أو قربه لا يغيّر الحرارة).':'.');}
+ setTimeout(()=>{t++;if(t<TR.length)showTrial();else finish();},2600);}
+function finish(){clearInterval(timer);const used=300-left;store('highar',{score,log});send('مختبر القمر (WebAR)',{score:score+' من 2'});const okAll=score===TR.length;
+ $('#panel').innerHTML=`<div class="center"><h2>${okAll?'🌟 أنت عالم قمر حقيقي!':'نتيجتك '+score+' من 2'}</h2><p>حلّلت القراءات واستنتجت وبرّرت.</p>
+ <a class="btn green" href="high.html">العودة إلى قاعدة القمر 🌕</a><button class="btn ghost" onclick="location.reload()">أعد التحدّي ↻</button></div>`;if(okAll)confetti();}
+$('#navA').append(pathNav('high.html'));
+</script></body></html>
