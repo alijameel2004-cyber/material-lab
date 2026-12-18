@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="assets/style.css"><script src="assets/data.js"></script><script src="assets/app.js"></script>
 <title>فحص التجهيزات قبل الرحلة – الاختبار التشخيصي</title></head><body><div class="wrap">
-<div class="top"><img src="img/raed.svg" alt="رائد"><h1>فحص التجهيزات قبل الرحلة<small>الاختبار التشخيصي للمعارف والمهارات السابقة – درس الطقس</small></h1></div>
+<div class="top"><img src="img/raed.png" alt="رائد"><h1>فحص التجهيزات قبل الرحلة<small>الاختبار التشخيصي للمعارف والمهارات السابقة – درس الطقس</small></h1></div><img class="scene" src="img/check.jpg" alt="">
 <div id="intro" class="card"><button class="speak" onclick="play('audio/intro_diag.mp3')">🔊</button>
 <div class="bubble">مرحبًا يا بطل! أنا <b>رائد</b> 👨‍🚀 أريد أن أسافر إلى <b>القمر</b> 🌕، لكن قبل الرحلة يجب أن نفحص تجهيزاتنا.<br>أجب عن <b>20 سؤالًا</b>، وفي النهاية سأخبرك بالمسار الذي يناسبك.</div>
 <p>اكتب اسمك: <input id="nm" style="font:inherit;padding:6px 10px;border-radius:10px;border:2px solid #ccc" placeholder="اسمك"></p>
 <button class="btn" onclick="start()">ابدأ الفحص 🚀</button>
-<details class="teacher"><summary>لمعلّمي</summary><p class="small">20 سؤال اختيار من متعدد مرتّبة من الأسهل إلى الأصعب، سؤالان لكل معرفة أو مهارة فرعية، ولكل سؤال 5 درجات (المجموع 100). أقل من 25: المسار المنخفض، من 25 إلى 75: المسار المتوسط، أكثر من 75: المسار المرتفع. تُعرض الخيارات بترتيب عشوائي.</p></details></div>
+<details class="teacher"><summary>🧑‍🚀 لرائد الفضاء الخبير</summary><p class="small">20 سؤال اختيار من متعدد مرتّبة من الأسهل إلى الأصعب، سؤالان لكل معرفة أو مهارة فرعية، ولكل سؤال 5 درجات (المجموع 100). أقل من 25: المسار المنخفض، من 25 إلى 75: المسار المتوسط، أكثر من 75: المسار المرتفع. تُعرض الخيارات بترتيب عشوائي.</p></details></div>
 <div id="quiz" class="hidden"><div class="meta"><span id="cnt"></span><span>🚀 فحص التجهيزات</span></div><div class="prog"><div id="bar"></div></div><div id="qbox"></div></div>
 <div id="res" class="hidden"></div>
 </div>
@@ -18,11 +18,11 @@ function show(){$('#cnt').textContent=`السؤال ${i+1} من ${D.DIAG.length}
 function result(){$('#bar').style.width='100%';$('#quiz').classList.add('hidden');
  const score=ans.filter(x=>x).length*5;const miss=D.SKILLS.filter(s=>D.DIAG.some((q,k)=>q.sk===s.id&&!ans[k])).map(s=>s.id);
  const path=score<25?'low':score<=75?'mid':'high';const P={low:['المسار المنخفض','ورشة تجهيز الصاروخ 🛠️ (لعبة تعليمية)','low.html'],mid:['المسار المتوسط','محطة الفضاء الافتراضية 🛰️ (واقع افتراضي VR)','mid.html'],high:['المسار المرتفع','قاعدة القمر 🌕 (جولة 360° إثرائية)','high.html']}[path];
- store('diag',{name:$('#nm').value,score,miss,path,t:Date.now()});
+ store('diag',{name:$('#nm').value,score,miss,path,t:Date.now()});send('فحص التجهيزات',{score,path,miss:miss.join(' ')});
  const url=P[2]+(path!=='high'?'?m='+miss.join(','):'');
  const r=$('#res');r.classList.remove('hidden');
  let rows=D.SKILLS.map(s=>`<tr><td>${ICON[s.id]} ${s.st}</td><td>${s.sub}</td><td style="text-align:center">${miss.includes(s.id)?'<b style="color:#ef476f">تحتاج تجهيزًا</b>':'<b style="color:#2fbf71">جاهزة ✓</b>'}</td></tr>`).join('');
- r.innerHTML=`<div class="card center"><img src="img/raed.svg" style="width:110px" alt=""><h2>أحسنت يا ${$('#nm').value||'بطل'}! انتهى الفحص</h2>
+ r.innerHTML=`<div class="card center"><img src="img/raed.png" style="width:110px" alt=""><h2>أحسنت يا ${$('#nm').value||'بطل'}! انتهى الفحص</h2>
  <div style="font-size:2.4em;font-weight:800">${score} / 100</div><p class="badge">مسارك: ${P[0]} – ${P[1]}</p>
  <p>${path==='high'?'تجهيزاتك كاملة! ستنطلق مباشرة إلى قاعدة القمر لتتعلم أسرارًا جديدة.':'ستزور فقط المحطات التي تحتاج تجهيزًا ('+miss.length+' من 10).'}</p>
  <a class="btn green" href="${url}">ابدأ مساري الآن 🚀</a></div>

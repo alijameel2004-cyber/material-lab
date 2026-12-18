@@ -7,12 +7,12 @@
 #ui .card{margin:6px auto;max-width:760px;padding:12px}#topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;padding:8px 10px;color:#fff;font-weight:800;text-shadow:0 2px 4px #000}
 .pill{background:#0b1035cc;border-radius:999px;padding:4px 12px}#fallback svg{max-width:100%}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}</style></head><body>
-<div id="start" class="wrap"><div class="top"><img src="img/raed.svg" alt="رائد"><h1>منصة الإطلاق إلى القمر 🚀<small>واجهة الهدف التعليمي – نشاط غامر بالواقع المعزّز WebAR</small></h1></div>
+<div id="start" class="wrap"><div class="top"><img src="img/raed.png" alt="رائد"><h1>منصة الإطلاق إلى القمر 🚀<small>واجهة الهدف التعليمي – نشاط غامر بالواقع المعزّز WebAR</small></h1></div><img class="scene" src="img/launch.jpg" alt="">
 <div class="card"><button class="speak" onclick="play('audio/intro_goal.mp3')">🔊</button>
 <div class="bubble">حان وقت الإطلاق يا بطل! وجّه كاميرا الجهاز إلى <b>بطاقة الإطلاق</b> (الصورة في الأسفل أو في كتابك)، وسيظهر أمامك <b>مقياسا حرارة متماثلان</b> لموقفين. في كل محاولة: <b>حدّد الموقف الأحرّ</b> ثم <b>اختر دليلك</b>. لديك <b>3 محاولات</b> خلال <b>5 دقائق</b>.</div>
 <div class="center"><img src="img/hiro.png" alt="بطاقة الإطلاق" style="width:150px;border:6px solid #fff;border-radius:10px"><br>
 <button class="btn green" onclick="go(true)">افتح الكاميرا وابدأ 📷</button><button class="btn ghost" onclick="go(false)">ابدأ بدون كاميرا</button></div>
-<details class="teacher"><summary>لمعلّمي</summary><p><b>الهدف:</b> <span id="goaltxt"></span></p><p><b>معيار التحقق:</b> تحديد صحيح مع الدليل في <span id="crit"></span> محاولات خلال 5 دقائق.</p></details></div>
+<details class="teacher"><summary>🧑‍🚀 لرائد الفضاء الخبير</summary><p><b>الهدف:</b> <span id="goaltxt"></span></p><p><b>معيار التحقق:</b> تحديد صحيح مع الدليل في <span id="crit"></span> محاولات خلال 5 دقائق.</p></details></div>
 <div id="navA"></div></div>
 <div id="arwrap" class="hidden"></div>
 <div id="topbar" class="hidden"><span class="pill" id="tt">⏱ 05:00</span><span class="pill" id="at">المحاولة 1 من 3</span></div>

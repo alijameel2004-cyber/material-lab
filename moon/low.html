@@ -1,16 +1,13 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="assets/style.css"><script src="assets/data.js"></script><script src="assets/app.js"></script>
 <title>المسار المنخفض – ورشة تجهيز الصاروخ</title></head><body><div class="wrap">
-<div class="top"><img src="img/raed.svg" alt="رائد"><h1>ورشة تجهيز الصاروخ 🛠️<small>المسار المنخفض (أقل من 25) – نشاط غامر بالتلعيب Gamification</small></h1></div>
+<div class="top"><img src="img/raed.png" alt="رائد"><h1>ورشة تجهيز الصاروخ 🛠️<small>المسار المنخفض (أقل من 25) – نشاط غامر بالتلعيب Gamification</small></h1></div><img class="scene" src="img/workshop.jpg" alt="">
 <div id="home"><div class="card"><button class="speak" onclick="play('audio/intro_low.mp3')">🔊</button>
-<div class="bubble">أهلًا بك في <b>ورشة تجهيز الصاروخ</b>! أكمل <b>المحطات المضيئة</b>. في كل محطة: <b>تعلّم ← العب ← أجب</b>، وكل إجابة صحيحة تعطيك قطعة للصاروخ ⭐. تحتاج <b>80٪</b> لتنطلق إلى واجهة الهدف.</div>
+<div class="bubble">أهلًا بك في <b>ورشة تجهيز الصاروخ</b>! أكمل <b>المحطات المضيئة</b>. في كل محطة: <b>تعلّم ← العب ← أجب</b>، وكل إجابة صحيحة تعطيك قطعة للصاروخ ⭐. تحتاج <b>80٪</b> لتنطلق إلى منصة الإطلاق.</div>
 <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><div class="small">قطع الصاروخ</div><div class="prog" style="background:#eee"><div id="bar"></div></div><div id="stars" style="font-size:1.6em"></div></div><img id="rk" src="img/rocket.svg" style="width:70px" alt="صاروخ"></div></div>
 <div class="card"><h3>محطاتي</h3><div id="grid" class="stations"></div><p class="small">المحطات الباهتة أنهيتها في الاختبار التشخيصي بنجاح، ويمكنك زيارتها للمراجعة.</p></div>
 <div id="end" class="card center hidden"></div>
-<details class="card"><summary><b>لمعلّمي: دور المعلم والتلميذ</b></summary><table class="t"><tr><th>دور المعلم</th><th>دور التلميذ</th></tr>
-<tr><td>يجلس قرب التلميذ ويشغّل معه أول محطة، ويقرأ معه التعليمات.</td><td>يستمع إلى شرح رائد 🔊 ويختار المحطة المضيئة.</td></tr>
-<tr><td>يلاحظ أداءه في اللعبة ويقدّم تلميحًا عند تكرار الخطأ.</td><td>يلعب المهمة حتى يكملها، ثم يجيب عن سؤال التحقق.</td></tr>
-<tr><td>يراجع لوحة النتيجة، ويعيد معه المحطات غير الناجحة.</td><td>يجمع قطع الصاروخ حتى يصل إلى 80٪ وينتقل إلى الهدف.</td></tr></table></details>
+<details class="card exp"><summary><b>🧑‍🚀 لرائد الفضاء الخبير: الأدوار</b></summary><table class="t"><tr><th>دور رائد الفضاء الخبير</th><th>دور رائد الفضاء الصغير</th></tr><tr><td>يشرح بصوته طريقة اللعب في أول محطة، ويضيء المحطات التي تحتاج تجهيزًا.</td><td>يستمع إلى الشرح ويختار المحطة المضيئة.</td></tr><tr><td>يقدّم تلميحًا فوريًا عند الخطأ، ويشجّع عند الصواب.</td><td>يلعب المهمة حتى يكملها، ثم يجيب عن سؤال التحقق.</td></tr><tr><td>يعرض لوحة النتيجة، ويوجّه إلى إعادة المحطات غير الناجحة.</td><td>يجمع قطع الصاروخ حتى 80٪، ثم ينطلق إلى منصة الإطلاق.</td></tr></table></details>
 </div><div id="st" class="hidden"></div><div id="nav"></div></div>
 <script>
 const miss=(getParam('m')||((store('diag')||{}).miss||[]).join(',')||D.SKILLS.map(s=>s.id).join(',')).split(',').filter(Boolean);
@@ -18,8 +15,8 @@ const res=store('low')||{};
 function draw(){const g=$('#grid');g.innerHTML='';D.SKILLS.forEach(s=>{const on=miss.includes(s.id);const d=H('div',{class:'st'+(res[s.id]!==undefined?' done':'')+(on?'':' skip'),on:{click:()=>open(s.id)}},H('div',{class:'ic'},ICON[s.id]),s.st,H('div',{class:'small'},res[s.id]===true?'⭐ نجحت':res[s.id]===false?'↻ أعد المحاولة':on?'ابدأ':'مراجعة'));g.append(d);});
  const tried=miss.filter(id=>res[id]!==undefined),ok=miss.filter(id=>res[id]===true).length,pct=miss.length?Math.round(ok/miss.length*100):100;
  $('#bar').style.width=pct+'%';$('#stars').textContent='⭐'.repeat(ok)+'☆'.repeat(miss.length-ok)+'  '+pct+'٪';
- const e=$('#end');if(tried.length===miss.length){e.classList.remove('hidden');if(pct>=80){e.innerHTML=`<h2>اكتمل الصاروخ! 🚀 ${pct}٪</h2><p>أنت جاهز للإطلاق نحو القمر.</p><a class="btn green" href="goal.html">انطلق إلى واجهة الهدف 🚀</a>`;$('#rk').classList.add('rocket-go');confetti();}
+ const e=$('#end');if(tried.length===miss.length){e.classList.remove('hidden');if(pct>=80){e.innerHTML=`<h2>اكتمل الصاروخ! 🚀 ${pct}٪</h2><p>أنت جاهز للإطلاق نحو القمر.</p><a class="btn green" href="goal.html">انطلق إلى منصة الإطلاق 🚀</a>`;$('#rk').classList.add('rocket-go');confetti();}
  else e.innerHTML=`<h2>نتيجتك ${pct}٪</h2><p>تحتاج 80٪ لتنطلق. أعد المحطات التي عليها ↻ وستنجح يا بطل 💪</p>`;}}
-function open(id){$('#home').classList.add('hidden');const b=$('#st');b.classList.remove('hidden');runStation(b,id,D.LOWQ,ok=>{res[id]=ok;store('low',res);b.classList.add('hidden');$('#home').classList.remove('hidden');draw();scrollTo(0,0);});}
+function open(id){$('#home').classList.add('hidden');const b=$('#st');b.classList.remove('hidden');runStation(b,id,D.LOWQ,ok=>{res[id]=ok;store('low',res);send('ورشة الصاروخ',{station:id,ok});b.classList.add('hidden');$('#home').classList.remove('hidden');draw();scrollTo(0,0);});}
 draw();$('#nav').append(pathNav('low.html'));
 </script></body></html>

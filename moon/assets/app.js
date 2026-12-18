@@ -55,5 +55,11 @@ function runStation(box,id,qset,done,opt={}){const s=D.STATIONS[id],sk=D.SKILLS.
  function step2(){game(box,s.game,()=>step3());}
  function step3(){const q=Object.assign({},qset[id]);box.innerHTML='';box.append(H('div',{class:'meta'},H('span',{},'✅ سؤال التحقق من المحطة'),H('span',{},'')));
   const inner=H('div');box.append(inner);mcq(inner,q,ok=>{done(ok);},{okMsg:'أحسنت يا رائد! حصلت على قطعة جديدة للصاروخ 🚀',noMsg:'لا بأس يا بطل، الإجابة الصحيحة: '});}}
-function pathNav(cur){const L=[['low.html','🛠️ المسار المنخفض'],['mid.html','🛰️ المسار المتوسط'],['high.html','🌕 المسار المرتفع'],['goal.html','🚀 واجهة الهدف (WebAR)']];
- const d=H('div',{class:'card center small'},H('b',{},'التنقل بين المسارات: '));L.forEach(([u,t])=>{const a=H('a',{class:'btn ghost',href:u},t);if(u===cur)a.setAttribute('style','outline:3px solid #ff8a3d');d.append(a);});return d;}
+function pathNav(cur){const L=[['low.html','🛠️ ورشة الصاروخ'],['mid.html','🛰️ محطة الفضاء'],['high.html','🌕 قاعدة القمر'],['goal.html','🚀 منصة الإطلاق']];
+ const d=H('div',{class:'card center small'},H('b',{},'🧭 خريطة الرحلة: '));L.forEach(([u,t])=>{const a=H('a',{class:'btn ghost',href:u},t);if(u===cur)a.setAttribute('style','outline:3px solid #ff8a3d');d.append(a);});return d;}
+
+/* trip log: results sent to the expert's Google Sheet */
+const SHEET_URL='';
+function send(stage,data){const d=Object.assign({stage,name:(store('diag')||{}).name||'',time:new Date().toISOString()},data);
+ const log=store('log')||[];log.push(d);store('log',log);
+ if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});}catch(e){}}

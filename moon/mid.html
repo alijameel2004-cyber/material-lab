@@ -4,7 +4,7 @@
 <script src="lib/aframe.min.js"></script>
 <style>#vr{height:62vh;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.4)} a-scene{height:100%;width:100%}
 #ov{position:fixed;inset:0;background:#0b1035ee;overflow:auto;z-index:50;padding:14px}#ov .wrap{padding-top:0}</style></head><body><div class="wrap">
-<div class="top"><img src="img/raed.svg" alt="رائد"><h1>محطة الفضاء الافتراضية 🛰️<small>المسار المتوسط (25–75) – نشاط غامر بالواقع الافتراضي VR</small></h1></div>
+<div class="top"><img src="img/raed.png" alt="رائد"><h1>محطة الفضاء الافتراضية 🛰️<small>المسار المتوسط (25–75) – نشاط غامر بالواقع الافتراضي VR</small></h1></div><img class="scene" src="img/station.jpg" alt="">
 <div class="card"><button class="speak" onclick="play('audio/intro_mid.mp3')">🔊</button><div class="bubble">أنت الآن داخل <b>محطة الفضاء</b>! اسحب الشاشة لتدور حولك 360°، أو البس نظارة الواقع الافتراضي 🥽. اضغط على <b>البوابات المضيئة</b> لتكمل تجهيزاتك. تحتاج <b>80٪</b> لتنطلق.</div>
 <div class="prog" style="background:#eee"><div id="bar"></div></div><div id="stat" class="small"></div></div>
 <div id="vr"><a-scene embedded renderer="colorManagement:true" vr-mode-ui="enabled:true">
@@ -19,10 +19,7 @@
 <a-entity cursor="rayOrigin:mouse" raycaster="objects:.clickable"></a-entity>
 </a-scene></div>
 <div id="end" class="card center hidden"></div>
-<details class="card"><summary><b>لمعلّمي: دور المعلم والتلميذ</b></summary><table class="t"><tr><th>دور المعلم</th><th>دور التلميذ</th></tr>
-<tr><td>يهيّئ الجهاز أو النظارة، ويذكّر بقانون «نجلس أثناء استخدام النظارة».</td><td>يدور في المحطة ويستكشف البوابات المضيئة.</td></tr>
-<tr><td>يتابع التلميذ ويطرح أسئلة موجّهة: «ماذا لاحظت؟ لماذا اخترت هذا؟».</td><td>يدخل البوابة، يتعلّم ثم يلعب ثم يجيب عن سؤال التحقق.</td></tr>
-<tr><td>يراجع النتيجة ويوجّهه لإعادة البوابات غير الناجحة.</td><td>يصل إلى 80٪ ثم ينتقل إلى واجهة الهدف.</td></tr></table></details>
+<details class="card exp"><summary><b>🧑‍🚀 لرائد الفضاء الخبير: الأدوار</b></summary><table class="t"><tr><th>دور رائد الفضاء الخبير</th><th>دور رائد الفضاء الصغير</th></tr><tr><td>يذكّر بقاعدة «اجلس أثناء استخدام النظارة»، ويشرح طريقة التجوّل.</td><td>يدور في المحطة ويكتشف البوابات المضيئة.</td></tr><tr><td>يطرح سؤالًا موجّهًا داخل البوابة: «ماذا لاحظت؟ لماذا اخترت هذا؟».</td><td>يدخل البوابة، فيتعلّم ثم يلعب ثم يجيب عن سؤال التحقق.</td></tr><tr><td>يعرض النتيجة، ويوجّه إلى إعادة البوابات غير الناجحة.</td><td>يصل إلى 80٪ ثم ينطلق إلى منصة الإطلاق.</td></tr></table></details>
 <div id="nav"></div></div>
 <div id="ov" class="hidden"><div class="wrap"><button class="btn ghost" onclick="closeOv()">✖ العودة إلى المحطة</button><div id="st"></div></div></div>
 <script>
@@ -41,9 +38,9 @@ function build(){const P=document.querySelector('#portals');P.innerHTML='';D.SKI
  e.append(p);const r=document.createElement('a-torus');r.setAttribute('radius','1.0');r.setAttribute('radius-tubular','0.04');r.setAttribute('color',miss.includes(s.id)?'#ffd166':'#777');r.setAttribute('rotation',`0 ${-a*180/Math.PI} 0`);e.append(r);P.append(e);});
  const ok=miss.filter(id=>res[id]===true).length,pct=miss.length?Math.round(ok/miss.length*100):100,tried=miss.filter(id=>res[id]!==undefined).length;
  $('#bar').style.width=pct+'%';$('#stat').textContent=`البوابات الناجحة: ${ok} من ${miss.length} (${pct}٪)`;
- const e=$('#end');if(tried===miss.length){e.classList.remove('hidden');e.innerHTML=pct>=80?`<h2>اكتملت تجهيزاتك! 🚀 ${pct}٪</h2><a class="btn green" href="goal.html">انطلق إلى واجهة الهدف 🚀</a>`:`<h2>نتيجتك ${pct}٪</h2><p>أعد البوابات الحمراء ↻ لتصل إلى 80٪.</p>`;if(pct>=80)confetti();}}
+ const e=$('#end');if(tried===miss.length){e.classList.remove('hidden');e.innerHTML=pct>=80?`<h2>اكتملت تجهيزاتك! 🚀 ${pct}٪</h2><a class="btn green" href="goal.html">انطلق إلى منصة الإطلاق 🚀</a>`:`<h2>نتيجتك ${pct}٪</h2><p>أعد البوابات الحمراء ↻ لتصل إلى 80٪.</p>`;if(pct>=80)confetti();}}
 function stars(){const S=document.querySelector('#stars');for(let i=0;i<220;i++){const s=document.createElement('a-sphere');const t=Math.random()*6.28,p=Math.random()*1.4,r=40;s.setAttribute('radius',.08+Math.random()*.12);s.setAttribute('color','#fff');s.setAttribute('material','shader:flat');s.setAttribute('position',`${r*Math.cos(t)*Math.cos(p)} ${r*Math.sin(p)} ${r*Math.sin(t)*Math.cos(p)}`);S.append(s);}}
-function openSt(id){$('#ov').classList.remove('hidden');runStation($('#st'),id,D.MIDQ,ok=>{res[id]=ok;store('mid',res);closeOv();});}
+function openSt(id){$('#ov').classList.remove('hidden');runStation($('#st'),id,D.MIDQ,ok=>{res[id]=ok;store('mid',res);send('محطة الفضاء',{station:id,ok});closeOv();});}
 function closeOv(){$('#ov').classList.add('hidden');build();}
 document.querySelector('a-scene').addEventListener('loaded',()=>{stars();build();});
 $('#nav').append(pathNav('mid.html'));

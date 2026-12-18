@@ -1,21 +1,25 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="assets/style.css"><script src="assets/data.js"></script><script src="assets/app.js"></script>
 <title>اختبار الوصول إلى القمر – تقييم الهدف</title></head><body><div class="wrap">
-<div class="top"><img src="img/raed.svg" alt="رائد"><h1>اختبار الوصول إلى القمر 🌕<small>تقييم الهدف التعليمي – مواقف جديدة</small></h1></div>
+<div class="top"><img src="img/raed.png" alt="رائد"><h1>اختبار الوصول إلى القمر 🌕<small>تقييم الهدف التعليمي – مواقف جديدة</small></h1></div><img class="scene" src="img/arrival.jpg" alt="">
 <div class="card"><button class="speak" onclick="play('audio/intro_test.mp3')">🔊</button><div class="bubble">بقيت خطوة واحدة للوصول إلى القمر! في كل سؤال: <b>اختر الموقف الأحرّ</b> ثم <b>اختر الدليل</b>. تحتاج <b>3 من 3</b> خلال <b>5 دقائق</b>.</div><div class="meta" style="color:var(--ink)"><b id="tt">⏱ 05:00</b><b id="cnt"></b></div>
 <div class="prog" style="background:#eee"><div id="bar"></div></div><img id="rk" src="img/rocket.svg" style="width:50px;transition:margin .8s" alt=""></div>
 <div id="box"></div><div id="nav"></div></div>
 <script>
-let i=0,sc=0,left=300,pick=null;const tm=setInterval(()=>{left--;$('#tt').textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left<=0){clearInterval(tm);fin();}},1000);
-function show(){const q=D.GOAL_TEST[i];$('#cnt').textContent=`السؤال ${i+1} من 3`;pick=null;
+let i=0,sc=0,left=300,pick=null,t0=Date.now(),REP=[];const tm=setInterval(()=>{left--;$('#tt').textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left<=0){clearInterval(tm);fin();}},1000);
+function show(){const q=D.GOAL_TEST[i];$('#cnt').textContent=`المحاولة ${i+1} من 3`;pick=null;t0=Date.now();
  $('#box').innerHTML=`<div class="card"><div class="q">${q.q}</div><div style="display:flex;justify-content:center;gap:30px;align-items:flex-end;flex-wrap:wrap">${[0,1].map(k=>`<button class="opt" onclick="ch(${k},this)" style="text-align:center"><div>${q.s[k]}</div><svg viewBox="0 0 120 210" width="${q.near===k?170:110}">${oneThermo(55,q.h[k],'')}</svg><div class="badge">${k?'الموقف (ب)':'الموقف (أ)'}</div></button>`).join('')}</div><div id="ev"></div><div class="fb" id="fb"></div></div>`;}
 function ch(k,b){pick=k;document.querySelectorAll('#box .opt').forEach(x=>x.style.borderColor='');b.style.borderColor='#3fa9f5';
  $('#ev').innerHTML='<div class="q" style="margin-top:10px">🧠 ما دليلك؟</div><div class="opts">'+shuffle(D.EVID.map((e,j)=>({e,j}))).map(o=>`<button class="opt" onclick="ev(${o.j})">${o.e}</button>`).join('')+'</div>';}
-function ev(j){const q=D.GOAL_TEST[i],ok=pick===q.a&&j===0;document.querySelectorAll('#box .opt').forEach(x=>x.disabled=true);const fb=$('#fb');
+function ev(j){const q=D.GOAL_TEST[i],ok=pick===q.a&&j===0;REP.push({n:i+1,pick:q.s[pick],right:q.s[q.a],ev:D.EVID[j],ok,sec:Math.round((Date.now()-t0)/1000)});document.querySelectorAll('#box .opt').forEach(x=>x.disabled=true);const fb=$('#fb');
  if(ok){sc++;SFX.ok();fb.className='fb ok';fb.textContent='أحسنت! الموقف '+(q.a?'(ب)':'(أ)')+' أحرّ لأن السائل في مقياسه أعلى 🔥';}else{SFX.no();fb.className='fb no';fb.textContent='الإجابة الصحيحة: الموقف '+(q.a?'(ب)':'(أ)')+' أحرّ، والدليل أن السائل في مقياسه أعلى'+(q.near!==undefined?'، وحجم المقياس أو قربه لا يغيّر الحرارة.':'.');}
  $('#bar').style.width=((i+1)/3*100)+'%';$('#rk').style.marginRight=((i+1)/3*80)+'%';setTimeout(()=>{i++;i<3?show():fin();},2400);}
-function fin(){clearInterval(tm);store('goaltest',{sc,used:300-left});const ok=sc===3&&left>0;
- $('#box').innerHTML=ok?`<div class="card center"><img src="img/moon.svg" style="width:140px" alt=""><img src="img/raed.svg" style="width:90px;margin-right:-60px" alt=""><h2>🎉 مبروك! وصلت إلى القمر</h2><p>حققت الهدف: حدّدت الموقف الأحرّ مستدلًا بارتفاع السائل في 3 من 3 مواقف.</p><div class="badge">شهادة رائد الطقس الصغير 🏅</div><br><br><a class="btn" href="index.html">الصفحة الرئيسية</a></div>`
- :`<div class="card center"><h2>نتيجتك ${sc} من 3</h2><p>تذكّر: الموقف الأحرّ هو الذي يرتفع السائل في مقياسه أكثر. ارجع إلى منصة الإطلاق ثم أعد الاختبار.</p><a class="btn blue" href="goal.html">منصة الإطلاق 🚀</a><button class="btn" onclick="location.reload()">أعد الاختبار ↻</button></div>`;if(ok){confetti(60);play('audio/win.mp3');}}
+function report(){const m=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ return `<details class="card exp" open><summary><b>🧑‍🚀 تقرير رائد الفضاء الخبير</b></summary><p class="small">رائد الفضاء الصغير: <b>${(store('diag')||{}).name||'—'}</b> | النتيجة: <b>${sc} من 3</b> | الزمن: <b>${m(300-left)}</b> من 05:00 | ${sc===3&&left>0?'✅ تحقّق الهدف':'↻ لم يتحقّق الهدف بعد'}</p>
+ <table class="t"><tr><th>المحاولة</th><th>اختياره</th><th>الدليل الذي اختاره</th><th>النتيجة</th><th>الزمن</th></tr>${REP.map(r=>`<tr><td>${r.n}</td><td>${r.pick}</td><td>${r.ev}</td><td>${r.ok?'✅ صحيحة':'❌ الصحيح: '+r.right}</td><td>${r.sec} ث</td></tr>`).join('')}</table>
+ <p class="small">${REP.some(r=>!r.ok&&r.ev===D.EVID[1])?'ملاحظة: اختار «المقياس الأكبر أو الأقرب» دليلًا؛ يحتاج تأكيد أن الحجم والقرب لا يغيّران الحرارة.':REP.some(r=>!r.ok)?'ملاحظة: يحتاج مراجعة قاعدة «السائل الأعلى يعني الأحرّ» في منصة الإطلاق.':'ملاحظة: استدلّ بارتفاع السائل في كل المحاولات.'}</p></details>`;}
+function fin(){clearInterval(tm);store('goaltest',{sc,used:300-left,rep:REP});const ok=sc===3&&left>0;send('اختبار الوصول إلى القمر',{score:sc+' من 3',sec:300-left,achieved:ok,attempts:REP.map(r=>r.n+': '+r.pick+' / '+r.ev+' / '+(r.ok?'صحيحة':'خطأ')+' / '+r.sec+'ث').join(' | ')});
+ $('#box').innerHTML=ok?`<div class="card center"><img src="img/moon.svg" style="width:140px" alt=""><img src="img/raed.png" style="width:90px;margin-right:-60px" alt=""><h2>🎉 مبروك! وصلت إلى القمر</h2><p>حققت الهدف: حدّدت الموقف الأحرّ مستدلًا بارتفاع السائل في 3 من 3 مواقف.</p><div class="badge">شهادة رائد الفضاء الصغير 🏅</div><br><br><a class="btn" href="index.html">الصفحة الرئيسية</a></div>`+report()
+ :`<div class="card center"><h2>نتيجتك ${sc} من 3</h2><p>تذكّر: الموقف الأحرّ هو الذي يرتفع السائل في مقياسه أكثر. ارجع إلى منصة الإطلاق ثم أعد الاختبار.</p><a class="btn blue" href="goal.html">منصة الإطلاق 🚀</a><button class="btn" onclick="location.reload()">أعد الاختبار ↻</button></div>`+report();if(ok){confetti(60);play('audio/win.mp3');}}
 show();$('#nav').append(pathNav(''));
 </script></body></html>
