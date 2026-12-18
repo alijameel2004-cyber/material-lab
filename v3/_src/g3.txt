@@ -1,0 +1,22 @@
+// النسخة الثالثة: تضيف التوجيه ?v=3 إلى الصفحتين الجديدتين، وتبقي روابط النسخة الثانية كما هي.
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  const url = ScriptApp.getService().getUrl();
+  const v3 = String(p.v || '') === '3';
+  if (p.p) {
+    const t = HtmlService.createTemplateFromFile(v3 ? 'Activities3' : 'Activities');
+    t.p = String(p.p).replace(/[^a-z]/g, '');
+    t.st = String(p.st || '').replace(/[^0-9,]/g, '');
+    t.url = url;
+    t.n = String(p.n || '').slice(0, 40);
+    t.video = PropertiesService.getScriptProperties().getProperty('VIDEO_URL') || '';
+    return t.evaluate().setTitle(v3 ? 'مباراة العلماء الصغار – المسارات' : 'أنشطة المسارات – المادة وقياسها')
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  }
+  const t = HtmlService.createTemplateFromFile(v3 ? 'Index3' : 'Index');
+  t.url = url;
+  return t.evaluate().setTitle(v3 ? 'فحص اللياقة – الاختبار التشخيصي' : 'الاختبار التشخيصي – المادة وقياسها')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
